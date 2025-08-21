@@ -43,7 +43,9 @@ CREATE TABLE pv_veterinarios (
     nome VARCHAR(60) NOT NULL,
     crmv CHAR(6) NOT NULL,
     especialidade VARCHAR(30),
-    celular CHAR(11)
+    celular CHAR(11),
+    login VARCHAR(30) NOT NULL UNIQUE,
+    senha VARCHAR(100) NOT NULL
 );
 
 
@@ -133,6 +135,8 @@ VALUES ('12345678901', 'Maria Oliveira', '11988887777', 'maria@email.com', 'mari
 INSERT INTO pv_servicos (nome_servico, tipo, valor)
 VALUES ('Tosa Higiênica', 'Tosa', 45.00);
 
+
 -- Veterinário
-INSERT INTO pv_veterinarios (nome, crmv, especialidade, celular)
-VALUES ('Dr. Pedro Souza', '123456', 'Clínico Geral', '11999998888');
+INSERT INTO pv_veterinarios (nome, crmv, especialidade, celular, login, senha)
+VALUES ('Dr. Pedro Souza', '123456', 'Clínico Geral', '11999998888', 'drpedro', 'senha_hash_aqui');
+
